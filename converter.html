@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конвертер валют — Эко-активист</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Конвертер валют</h1>
+        <p>Конвертация по фиксированным курсам</p>
+
+        <nav class="converter-nav">
+            <a href="/">Главная</a>
+            <a href="/about">О себе</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="converter-section">
+            <h2>Обмен валют</h2>
+
+            <form id="converter-form">
+                <label for="amount">Сумма</label>
+                <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    min="0.01"
+                    step="any"
+                    placeholder="Введите сумму"
+                    required
+                >
+
+                
+                <label for="from">Из валюты</label>
+                <select id="from" name="from">
+                    <option value="USD">USD — Доллар</option>
+                    <option value="EUR">EUR — Евро</option>
+                    <option value="RUB">RUB — Рубль</option>
+                </select>
+
+                <label for="to">В валюту</label>
+                <select id="to" name="to">
+                    <option value="USD">USD — Доллар</option>
+                    <option value="EUR">EUR — Евро</option>
+                    <option value="RUB">RUB — Рубль</option>
+                </select>
+
+
+                <button type="submit">Конвертировать</button>
+            </form>
+
+            <div id="converter-result" aria-live="polite">
+                Результат появится здесь
+            </div>
+        </section>
+    </main>
+
+    <script src="converter.js"></script>
+</body>
+</html>

@@ -18,6 +18,9 @@ app.listen(PORT, function()
     console.log("Сервер запущен: http://localhost:" + PORT);
 });
 
+app.get("/converter", function(req, res) {
+    res.sendFile(__dirname + "/public/converter.html");
+});
 
 // Конвертация валют
 app.get("/api/convert", function(req, res){
