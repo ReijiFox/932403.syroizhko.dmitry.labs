@@ -13,11 +13,6 @@ app.get("/about", function(req, res)
     res.sendFile(__dirname + "/public/about.html");
 });
 
-app.listen(PORT, function()
-{
-    console.log("Сервер запущен: http://localhost:" + PORT);
-});
-
 app.get("/converter", function(req, res) {
     res.sendFile(__dirname + "/public/converter.html");
 });
@@ -62,4 +57,9 @@ app.get("/api/convert", function(req, res){
         result: result,
         rate: rate
     });
+});
+
+app.listen(PORT, function()
+{
+    console.log("Сервер запущен: http://localhost:" + PORT);
 });
