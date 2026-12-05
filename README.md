@@ -28,30 +28,30 @@ Node.js, Express, SQLite, JavaScript
 Создана база данных SQLite с таблицей заказов. Реализованы операции создания, чтения, изменения и удаления записей. API интегрировано с Express, предусмотрена фильтрация заказов по статусу и проверка входных данных.
 
 ### Команды в Powershell для проверки
-Создание заказа (POST)
+Создание заказа (POST): 
 Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/orders" -ContentType "application/json" -Body '{"customer_name":"Иван","total_amount":1500}'
 Ожидаемый результат: заказ создан, его статус — new.
 
-Получение всех заказов (GET)
+Получение всех заказов (GET): 
 Invoke-RestMethod -Method Get -Uri "http://localhost:3000/api/orders"
 Ожидаемый результат: список заказов в формате JSON.
 
-Фильтрация заказов по статусу
+Фильтрация заказов по статусу: 
 Invoke-RestMethod -Method Get -Uri "http://localhost:3000/api/orders?status=paid"
 Ожидаемый результат: список заказов со статусом paid.
 
-Изменение статуса заказа (PATCH)
+Изменение статуса заказа (PATCH): 
 Invoke-RestMethod -Method Patch -Uri "http://localhost:3000/api/orders/1" -ContentType "application/json" -Body '{"status":"paid"}'
 Ожидаемый результат: статус заказа с ID 1 изменён на paid.
 
-Удаление заказа (DELETE)
+Удаление заказа (DELETE): 
 Invoke-RestMethod -Method Delete -Uri "http://localhost:3000/api/orders/1"
 Ожидаемый результат: заказ с ID 1 удалён.
 
-Попытка создать заказ с отрицательной суммой:
+Попытка создать заказ с отрицательной суммой: 
 Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/orders" -ContentType "application/json" -Body '{"customer_name":"Иван","total_amount":-100}'
 Ожидаемый результат: ошибка HTTP 400.
 
-Попытка изменить статус на неизвестный:
+Попытка изменить статус на неизвестный: 
 Invoke-RestMethod -Method Patch -Uri "http://localhost:3000/api/orders/1" -ContentType "application/json" -Body '{"status":"cancelled"}'
 Ожидаемый результат: ошибка HTTP 400.
