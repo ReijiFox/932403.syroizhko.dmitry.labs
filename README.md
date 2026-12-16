@@ -30,3 +30,80 @@
 - Сортировка публикаций по дате создания.
 - Проверка заполнения обязательных полей.
 - Сохранение данных в базе SQLite.
+
+## 4. Запуск
+Запуск сервера (Windows Powershell или cmd): node server.js
+После запуска сервер будет доступен по адресу: http://localhost:4000
+
+База данных SQLite и необходимые таблицы создаются автоматически при запуске приложения.
+
+### 5. Тестирование API
+
+Для тестирования API можно использовать Windows PowerShell.
+Перед выполнением запросов необходимо запустить сервер командой: node server.js
+
+Команды ниже выполняются в отдельном окне PowerShell.
+
+# Получение списка публикаций
+
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts"
+
+# Получение публикаций с пагинацией
+
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts?page=1&limit=5"
+
+# Создание публикации
+
+[Console]::InputEncoding = [System.Text.Encoding]::UTF8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
+$body = @{
+    title = "Тестовая публикация"
+    content = "Проверка создания публикации."
+} | ConvertTo-Json
+
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($body)
+
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts" -Method Post -ContentType "application/json; charset=utf-8" -Body $bytes
+
+# Редактирование публикации
+Вместо 1 укажите ID существующей публикации.
+
+$body = @{
+    title = "Обновлённая публикация"
+    content = "Проверка редактирования публикации."
+} | ConvertTo-Json
+
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($body)
+
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1" -Method Patch -ContentType "application/json; charset=utf-8" -Body $bytes
+
+# Получение комментариев
+
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1/comments"
+
+# Добавление комментария
+
+Вместо 1 укажите ID существующей публикации.
+
+$body = @{
+    author = "Александр"
+    text = "Тестовый комментарий."
+} | ConvertTo-Json
+
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($body)
+
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1/comments" -Method Post -ContentType "application/json; charset=utf-8" -Body $bytes
+
+# Удаление комментария
+
+Вместо 1 укажите ID существующего комментария.
+
+Invoke-RestMethod -Uri "http://localhost:4000/api/comments/1" -Method Delete
+
+# Удаление публикации
+
+Вместо 1 укажите ID существующей публикации.
+
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1" -Method Delete
