@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Персональный блог с публикациями и комментариями">
+    <title>Мой блог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Мой блог</h1>
+                <p>Место для интересных мыслей</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="toolbar">
+            <div>
+                <h2>Публикации</h2>
+                <p>Читайте, обсуждайте и делитесь своими мыслями</p>
+            </div>
+
+            <button class="button button-primary" id="addPostButton">
+                + Новая публикация
+            </button>
+        </section>
+
+        <section class="form-section" id="postFormSection" hidden>
+            <h2 id="formTitle">Новая публикация</h2>
+
+            <form id="postForm">
+                <input type="hidden" id="postId">
+
+                <div class="form-group">
+                    <label for="postTitle">Заголовок</label>
+                    <input
+                        type="text"
+                        id="postTitle"
+                        placeholder="Введите заголовок"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="postContent">Содержание</label>
+                    <textarea
+                        id="postContent"
+                        placeholder="О чём вы хотите рассказать?"
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="button button-primary">
+                        Сохранить
+                    </button>
+
+                    <button type="button" class="button button-secondary" id="cancelPostButton">
+                        Отмена
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="posts-section">
+            <div id="postsContainer">
+                <p>Загрузка публикаций...</p>
+            </div>
+
+            <nav class="pagination" id="pagination" aria-label="Страницы публикаций">
+            </nav>
+
+            <section class="comments-section" id="commentsSection" hidden>
+                <h2 id="commentsTitle">Комментарии</h2>
+
+                <button class="button button-primary" id="addCommentButton">
+                    + Добавить комментарий
+                </button>
+
+                <div id="commentsContainer">
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+    <div class="modal" id="commentModal" hidden>
+        <div class="modal-content">
+            <h2>Новый комментарий</h2>
+
+            <form id="commentForm">
+                <div class="form-group">
+                    <label for="commentAuthor">Ваше имя</label>
+                    <input
+                        type="text"
+                        id="commentAuthor"
+                        placeholder="Введите имя"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="commentText">Комментарий</label>
+                    <textarea
+                        id="commentText"
+                        placeholder="Напишите комментарий"
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="button button-primary">
+                        Отправить
+                    </button>
+
+                    <button type="button" class="button button-secondary" id="closeCommentModal">
+                        Отмена
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
