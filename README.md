@@ -34,3 +34,10 @@ CSS- и JavaScript-файлов, манифеста и изображений, �
 Реализована возможность открытия главной страницы и страницы "О себе" без подключения к интернету при условии, что необходимые ресурсы предварительно находятся в кеше.
 Обеспечена возможность установки приложения через браузер.
 
+**Скриншоты** 
+<img width="1901" height="926" alt="image" src="https://github.com/user-attachments/assets/f0c832ef-17cf-4fd8-a9f7-6b8af62bb588" />
+<img width="1915" height="908" alt="image" src="https://github.com/user-attachments/assets/e617f951-9a22-459b-9158-6df87b68758f" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a2d4568d-f34e-45b6-ba2b-39a5b2458204" />
+
+
+
