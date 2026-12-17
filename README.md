@@ -44,66 +44,55 @@
 
 Команды ниже выполняются в отдельном окне PowerShell.
 
-# Получение списка публикаций
+## Получение списка публикаций
 
 Invoke-RestMethod -Uri "http://localhost:4000/api/posts"
 
-# Получение публикаций с пагинацией
+## Получение публикаций с пагинацией
 
 Invoke-RestMethod -Uri "http://localhost:4000/api/posts?page=1&limit=5"
 
-# Создание публикации
-
-[Console]::InputEncoding = [System.Text.Encoding]::UTF8
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$OutputEncoding = [System.Text.Encoding]::UTF8
-
+## Создание публикации
 $body = @{
-    title = "Тестовая публикация"
-    content = "Проверка создания публикации."
+    title = "Post 1"
+    content = "New post"
 } | ConvertTo-Json
 
-$bytes = [System.Text.Encoding]::UTF8.GetBytes($body)
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts" -Method Post -ContentType "application/json" -Body $body
 
-Invoke-RestMethod -Uri "http://localhost:4000/api/posts" -Method Post -ContentType "application/json; charset=utf-8" -Body $bytes
-
-# Редактирование публикации
+## Редактирование публикации
 Вместо 1 укажите ID существующей публикации.
 
 $body = @{
-    title = "Обновлённая публикация"
-    content = "Проверка редактирования публикации."
+    title = "Post 1 (update)"
+    content = "Updated post"
 } | ConvertTo-Json
 
-$bytes = [System.Text.Encoding]::UTF8.GetBytes($body)
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1" -Method Patch -ContentType "application/json" -Body $body
 
-Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1" -Method Patch -ContentType "application/json; charset=utf-8" -Body $bytes
-
-# Получение комментариев
+## Получение комментариев
 
 Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1/comments"
 
-# Добавление комментария
+## Добавление комментария
 
 Вместо 1 укажите ID существующей публикации.
 
 $body = @{
-    author = "Александр"
-    text = "Тестовый комментарий."
+    author = "Alex"
+    text = "Cool dude"
 } | ConvertTo-Json
 
-$bytes = [System.Text.Encoding]::UTF8.GetBytes($body)
+Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1/comments" -Method Post -ContentType "application/json" -Body $body
 
-Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1/comments" -Method Post -ContentType "application/json; charset=utf-8" -Body $bytes
-
-# Удаление комментария
+## Удаление комментария
 
 Вместо 1 укажите ID существующего комментария.
 
-Invoke-RestMethod -Uri "http://localhost:4000/api/comments/1" -Method Delete
+Invoke-RestMethod -Method Delete -Uri "http://localhost:4000/api/comments/1" 
 
-# Удаление публикации
+## Удаление публикации
 
 Вместо 1 укажите ID существующей публикации.
 
-Invoke-RestMethod -Uri "http://localhost:4000/api/posts/1" -Method Delete
+Invoke-RestMethod -Method Delete -Uri "http://localhost:4000/api/posts/1" 
