@@ -1,4 +1,4 @@
-<img width="1917" height="916" alt="image" src="https://github.com/user-attachments/assets/e63a7da0-fda9-4d62-8786-31d70cb41207" /># Блог с публикациями и комментариями
+# Блог с публикациями и комментариями
 
 ## 1. Постановка задачи
 
