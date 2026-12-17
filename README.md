@@ -100,6 +100,9 @@ Invoke-RestMethod -Method Delete -Uri "http://localhost:4000/api/posts/1"
 
 ## Скриншоты демонстрации страницы
 <img width="1917" height="916" alt="image" src="https://github.com/user-attachments/assets/dddc2fe6-ec3a-4d61-b526-dff85c2d546e" />
+<img width="1860" height="915" alt="image" src="https://github.com/user-attachments/assets/eeb97fd1-b5fc-47a1-8c86-587f30f430cd" />
+
+## ER диаграмма
 <img width="888" height="400" alt="image" src="https://github.com/user-attachments/assets/89dc3b2e-f12f-42da-80c2-274295ca8fb2" />
 
 
