@@ -1,4 +1,4 @@
-# Блог с публикациями и комментариями
+<img width="1917" height="916" alt="image" src="https://github.com/user-attachments/assets/e63a7da0-fda9-4d62-8786-31d70cb41207" /># Блог с публикациями и комментариями
 
 ## 1. Постановка задачи
 
@@ -96,3 +96,11 @@ Invoke-RestMethod -Method Delete -Uri "http://localhost:4000/api/comments/1"
 Вместо 1 укажите ID существующей публикации.
 
 Invoke-RestMethod -Method Delete -Uri "http://localhost:4000/api/posts/1" 
+
+
+## Скриншоты демонстрации страницы
+<img width="1917" height="916" alt="image" src="https://github.com/user-attachments/assets/dddc2fe6-ec3a-4d61-b526-dff85c2d546e" />
+<img width="888" height="400" alt="image" src="https://github.com/user-attachments/assets/89dc3b2e-f12f-42da-80c2-274295ca8fb2" />
+
+
+
