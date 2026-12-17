@@ -1,4 +1,4 @@
-const CACHE_NAME = "eco-activist-v1";
+const CACHE_NAME = "eco-activist-v6";
 
 const FILES_TO_CACHE = [
     "/",
@@ -8,7 +8,9 @@ const FILES_TO_CACHE = [
     "/manifest.json",
     "/pictures/avatar.png",
     "/pictures/icon-192.png",
-    "/pictures/icon-512.png"
+    "/pictures/icon-512.png",
+    "/converter",
+    "/converter.js"
 ];
 
 self.addEventListener("install", function(event) {
@@ -33,7 +35,18 @@ self.addEventListener("activate", function(event) {
     );
 });
 
+
 self.addEventListener("fetch", function(event) {
+    const url = new URL(event.request.url);
+
+    if (url.pathname === "/api/convert") {
+        return;
+    }
+
+    if (event.request.method !== "GET") {
+        return;
+    }
+
     event.respondWith(
         caches.match(event.request).then(function(cachedResponse) {
             if (cachedResponse) {
@@ -44,3 +57,4 @@ self.addEventListener("fetch", function(event) {
         })
     );
 });
+
